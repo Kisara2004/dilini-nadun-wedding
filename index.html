@@ -128,7 +128,7 @@ h2{margin:0;font-size:clamp(38px,calc(9 * var(--u)),60px);line-height:1.1;color:
 .opened .st{animation:rise 1.1s var(--ease) forwards;animation-delay:calc(.9s + var(--i,0)*.15s)}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 .names{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.18em;font-family:var(--script);font-weight:400;font-size:clamp(58px,calc(16 * var(--u)),124px);line-height:1.08}
-.names span{white-space:nowrap;color:var(--ink)}
+.names span{white-space:nowrap;color:var(--ink);padding:.3em .1em .08em;margin:-.3em -.1em -.08em}
 .names i{font-style:normal;color:var(--gold);font-size:.6em}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .names span{background:linear-gradient(100deg,#12332A 38%,#9B7A24 50%,#12332A 62%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 7s ease-in-out infinite}
@@ -420,6 +420,14 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .intro video.fg{top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%}
 .intro-skip{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));padding:9px 18px;border-radius:999px;border:1px solid rgba(217,184,92,.8);background:rgba(14,38,30,.55);color:#F7F5EE;font:700 11px/1 var(--serif);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:scale .2s var(--ease),background .3s}
 .intro-skip:active{scale:.92;background:rgba(217,184,92,.35)}
+
+.rf-titles{display:flex;gap:8px;margin:0 0 16px}
+.rf-t{position:relative;flex:1}
+.rf-t input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.rf-t span{display:block;padding:11px 6px;text-align:center;font-size:17px;color:var(--ink-soft);background:#FEFCF6;border:1px solid var(--line);border-radius:999px;transition:background .3s,color .3s,border-color .3s,box-shadow .3s,scale .2s var(--ease)}
+.rf-t:active span{scale:.94}
+.rf-t:has(input:checked) span{background:var(--green);color:var(--cream);border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,197,71,.3)}
+.rf-t:has(input:focus-visible) span{outline:2px solid var(--gold);outline-offset:2px}
 #fx{position:fixed;left:50%;top:0;width:min(100%,var(--col));height:100%;transform:translateX(-50%);pointer-events:none;z-index:5}
 
   .pair{grid-template-columns:1fr}
@@ -569,8 +577,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
         <svg class="lotus" viewBox="0 0 260 170" aria-hidden="true"><use href="#lotus"/></svg>
         <p class="at" style="margin-top:12px">at</p>
         <h3>The Salsa Villa</h3>
-        <p class="addr">No. 250, Aruwwala Road,<br>Pannipitiya.</p>
-        <p style="margin:26px 0 0"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The+Salsa+Villa+Aruwwala+Road+Pannipitiya" target="_blank" rel="noopener noreferrer">View on map <span class="arr" aria-hidden="true">&rarr;</span></a></p>
+        <p class="addr">No. 250, Arawwala Road,<br>Pannipitiya.</p>
+        <p style="margin:26px 0 0"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The+Salsa+Villa+Arawwala+Road+Pannipitiya" target="_blank" rel="noopener noreferrer">View on map <span class="arr" aria-hidden="true">&rarr;</span></a></p>
       </div>
     </div>
   </div>
@@ -602,10 +610,15 @@ html.lb-open,html.lb-open body{overflow:hidden}
 <section class="sec bgi bgi-a bgi-bot" id="rsvp">
     <div class="wrap">
     <div class="heading reveal"><p class="eyebrow">A seat saved with love</p><h2>Kindly Respond</h2><span class="orn" aria-hidden="true"><i></i><b></b><i></i></span></div>
-    <div class="rsvp-lead reveal"><strong>RSVP before 31 December 2026</strong><p>Regrets only. Please get in touch only if you are unable to join us.</p></div>
+    <div class="rsvp-lead reveal"><strong>Before 5th January 2027</strong></div>
     <form class="rsvp-form reveal" id="rsvpForm" novalidate>
       <div id="rfBody">
         <p class="rf-mono" aria-hidden="true">D <i>&amp;</i> N</p><span class="rf-rule" aria-hidden="true"></span>
+        <div class="rf-titles" role="radiogroup" aria-label="Title">
+          <label class="rf-t"><input type="radio" name="title" value="Mr."><span>Mr.</span></label>
+          <label class="rf-t"><input type="radio" name="title" value="Mrs."><span>Mrs.</span></label>
+          <label class="rf-t"><input type="radio" name="title" value="Miss."><span>Miss.</span></label>
+        </div>
         <label class="rf-label" for="rfName">Your full name</label>
         <input class="rf-input" id="rfName" name="name" type="text" autocomplete="name" placeholder="Enter your full name" maxlength="80" required>
         <fieldset class="rf-q"><legend>Will you be coming?</legend>
@@ -619,7 +632,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
           <div class="rf-step"><button type="button" id="rfMinus" aria-label="One fewer guest">&minus;</button><output id="rfCount" aria-live="polite">1</output><button type="button" id="rfPlus" aria-label="One more guest">+</button></div>
         </div>
         <p class="rf-err" id="rfErr" role="alert"></p>
-        <button class="btn rf-send" type="submit"><span>Send our RSVP</span></button>
+        <button class="btn rf-send" type="submit"><span>Send Our Reply</span></button>
         <p class="rf-note">Your reply goes straight to Nadun and Dilini.</p>
       </div>
       <div class="rf-done" id="rfDone" hidden>
@@ -878,11 +891,11 @@ html.lb-open,html.lb-open body{overflow:hidden}
     function enc(o){var q=[];for(var k in o) q.push(encodeURIComponent(k)+'='+encodeURIComponent(o[k]));return q.join('&')}
     f.addEventListener('submit',function(e){
       e.preventDefault(); if(busy) return;
-      var nmv=nm.value.replace(/\s+/g,' ').trim(), r=f.querySelector('input[name=reply]:checked');
+      var base=nm.value.replace(/\s+/g,' ').trim(), tt=f.querySelector('input[name=title]:checked'), nmv=base&&tt?(tt.value+' '+base):base, r=f.querySelector('input[name=reply]:checked');
       if(!nmv){err.textContent='Please enter your full name.'; nm.focus(); return}
       if(!r){err.textContent='Please choose whether you can come.'; return}
       err.textContent='';
-      var yes=r.value==='yes', g=yes?n:0, first=nmv.split(' ')[0];
+      var yes=r.value==='yes', g=yes?n:0, first=base.split(' ')[0];
       var data={}; data[FORM.name]=nmv; data[FORM.reply]=yes?FORM.yes:FORM.no; data[FORM.guests]=String(g);
       msg.textContent=yes?('Hi! This is '+nmv+'. Yes, I will be there for Dilini & Nadun\u2019s wedding on 14 January 2027'+(g>1?(' with '+g+' guests in total.'):'.'))
                           :('Hi! This is '+nmv+'. Sorry, I can\u2019t attend Dilini & Nadun\u2019s wedding on 14 January 2027, but I wish you both every happiness.');
@@ -890,7 +903,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
       function show(sent){
         thanks.textContent=yes?('Thank you, '+first+'! We are so happy you will be celebrating with us.'):('Thank you for letting us know, '+first+'. You will be missed.');
         ok.hidden=!sent; fb.hidden=sent; body.hidden=true; done.hidden=false;
-        busy=false; sl.textContent='Send our RSVP'; send.disabled=false;
+        busy=false; sl.textContent='Send Our Reply'; send.disabled=false;
       }
       busy=true; sl.textContent='Sending\u2026'; send.disabled=true;
       var sent=false;
