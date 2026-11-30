@@ -884,7 +884,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
         cp=d.getElementById('rfCopy'), ed=d.getElementById('rfEdit'), gw=d.getElementById('rfGuests'),
         cnt=d.getElementById('rfCount'), lnk=d.getElementById('rfLink'), ok=d.getElementById('rfOk'),
         fb=d.getElementById('rfFallback'), send=f.querySelector('.rf-send'), sl=send.querySelector('span'), n=1, busy=false;
-    function setN(v){n=Math.max(1,Math.min(10,v));cnt.textContent=n}
+    function setN(v){n=Math.max(1,Math.min(4,v));cnt.textContent=n}
     d.getElementById('rfMinus').addEventListener('click',function(){setN(n-1)});
     d.getElementById('rfPlus').addEventListener('click',function(){setN(n+1)});
     [].forEach.call(f.querySelectorAll('input[name=reply]'),function(r){
